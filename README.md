@@ -1,6 +1,6 @@
 # Conservação e Produção em Terras Privadas · Nuffield 2027
 
-**Página:** https://puttini86.github.io/nuffield/
+**Página:** https://pedro-puttini-mendes.github.io/nuffield/
 
 Versão visual e interativa da pesquisa de **Pedro Puttini Mendes**, aprovado para participar do **Nuffield Global Agribusiness Program 2027** (Nuffield Brasil).
 
@@ -20,4 +20,4 @@ Casos, países e datas são indicativos, sujeitos a funding, acesso a parceiros 
 
 ---
 
-*Conservation and Production on Private Land.* An interactive overview of Pedro Puttini Mendes's research in the Nuffield Global Agribusiness Program 2027. Available in Portuguese, English and Italian: https://puttini86.github.io/nuffield/
+*Conservation and Production on Private Land.* An interactive overview of Pedro Puttini Mendes's research in the Nuffield Global Agribusiness Program 2027. Available in Portuguese, English and Italian: https://pedro-puttini-mendes.github.io/nuffield/
