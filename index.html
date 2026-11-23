@@ -189,8 +189,8 @@ section{padding-block:34px}
 .filters button.ring s{background:transparent!important;border:2px solid var(--c-gfp)}
 .filters button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--onaccent)}
 .map{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:stretch}
-.globe{position:relative;background:var(--surface);border-radius:6px;min-height:460px;overflow:hidden;touch-action:none}
-.globe canvas{display:block;width:100%;height:100%;cursor:grab;position:absolute;inset:0}
+.globe{position:relative;background:var(--surface);border-radius:6px;min-height:460px;overflow:hidden;touch-action:pan-y}
+.globe canvas{display:block;width:100%;height:100%;cursor:grab;position:absolute;inset:0;touch-action:pan-y}
 .globe canvas:active{cursor:grabbing}
 .gctl{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}
 .gctl button{background:var(--surface2);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:500;cursor:pointer}
@@ -855,7 +855,8 @@ function tick(){
 function choose(id,focus){sel=id;auto=false;const p=P.find(x=>x.id===id);if(focus&&p)target=[p.lon,p.lat,p.k==="br"?2.0:1.5];render();draw()}
 let sx=0,sy=0,moved=false;
 cv.addEventListener("pointerdown",e=>{dragging=true;moved=false;auto=false;target=null;sx=e.clientX;sy=e.clientY;cv.setPointerCapture(e.pointerId)});
-cv.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;sx=e.clientX;sy=e.clientY;lam-=dx/(R*zoom)/rad;phi=Math.max(-80,Math.min(80,phi+dy/(R*zoom)/rad));draw()});
+cv.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;sx=e.clientX;sy=e.clientY;lam-=dx/(R*zoom)/rad;if(e.pointerType!=="touch")phi=Math.max(-80,Math.min(80,phi+dy/(R*zoom)/rad));draw()});
+cv.addEventListener("pointercancel",()=>{dragging=false});
 cv.addEventListener("pointerup",e=>{dragging=false;if(moved)return;const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=18;for(const [hx,hy,id] of HIT){const d=Math.hypot(hx-x,hy-y);if(d<bd){bd=d;best=id}}if(best)choose(best,true)});
 $("#b-world").onclick=()=>{auto=false;target=[-30,5,1]};
 $("#b-brazil").onclick=()=>{auto=false;target=[-52,-15,2.0]};
