@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A gift from Brazil · Pedro Puttini Mendes</title>
+<meta name="description" content="A small gift from Brazil, from Pedro Puttini Mendes, Nuffield Scholar 2027.">
+<meta name="theme-color" content="#0C2A20">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0C2A20;--forest:#17402F;--blue:#0A3A7D;--red:#C8102E;--ocre:#B8893A;--off:#FAF7F1;--ink:#1B1F1D;--mut:#5B635F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--deep);color:#fff;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.stripe{height:5px;background:linear-gradient(90deg,var(--blue) 0 50%,var(--red) 50% 100%)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 0}
+.logo{background:#fff;border-radius:6px;padding:5px 8px;line-height:0}.logo img{height:32px}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.lang button{background:transparent;border:0;color:#E9E2D0;font:500 12px Poppins,sans-serif;padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ocre);color:var(--deep)}
+.intro{padding:26px 20px 18px}
+.kicker{color:var(--ocre);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+h1{font-family:Lora,Georgia,serif;font-weight:700;font-size:30px;line-height:1.12;margin-top:8px}
+.lead{color:#E9E2D0;font-size:15px;line-height:1.55;margin-top:12px}
+.media{margin:0 20px;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;position:relative}
+.media iframe,.media img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.credit{margin:8px 20px 0;font-size:11.5px;color:#BFC9BE}
+.fact{margin:20px 20px 0;border-left:3px solid var(--ocre);padding-left:12px;font-family:Lora,Georgia,serif;font-style:italic;font-size:15px;line-height:1.5}
+.fact small{display:block;font-family:Poppins,sans-serif;font-style:normal;font-size:11px;color:#BFC9BE;margin-top:4px}
+.btns{display:grid;gap:10px;padding:22px 20px}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px;font-weight:500;font-size:15px}
+.b1{background:var(--ocre);color:var(--deep)}.b2{border:1px solid rgba(255,255,255,.4);color:#fff}
+footer{margin-top:auto;padding:16px 20px 26px;font-size:12px;color:#BFC9BE;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="stripe"></div>
+<div class="top"><div class="logo"><img src="nuffield-brasil.jpg" alt="Nuffield International Farming Network Brasil"></div>
+<div class="lang" role="group" aria-label="Language / Idioma"><button id="b-en" aria-pressed="true">EN</button><button id="b-pt" aria-pressed="false">PT</button></div></div>
+<section class="intro">
+ <div class="kicker" data-t="kicker"></div>
+ <h1 data-t="h1"></h1>
+ <p class="lead" data-t="lead"></p>
+</section>
+<div class="media" id="media"></div>
+<p class="credit" id="credit"></p>
+<p class="fact"><span data-t="fact"></span><small data-t="src"></small></p>
+<div class="btns">
+ <a class="btn b1" href="../cartao/" id="bcard" data-t="card"></a>
+ <a class="btn b2" href="../#en" id="bjour" data-t="jour"></a>
+</div>
+<footer>Pedro Puttini Mendes · Nuffield Scholar 2027 · Aquidauana, Pantanal, Brazil</footer>
+</div>
+<script>
+/* VIDEO: preencher somente depois de confirmar que o vídeo pode ser divulgado.
+   youtube: o ID do vídeo (o trecho depois de "v=" no link do YouTube).
+   credit:  crédito exigido pelo dono do vídeo, nas duas línguas. */
+const VIDEO={youtube:"",credit:{en:"",pt:""}};
+const T={
+ en:{kicker:"A small gift from Brazil",h1:"Thank you for welcoming me.",
+  lead:"This card brings you a piece of Brazil: a country whose farmers produce food while keeping native vegetation standing on their own land.",
+  fact:"About 29% of Brazil is native vegetation kept inside farms and rural properties.",src:"Embrapa Territorial, 2025",
+  card:"Save my contact",jour:"Follow my Nuffield journey",j:"../#en",alt:"Pedro on horseback in the Pantanal, Brazil",lang:"en"},
+ pt:{kicker:"Uma pequena lembrança do Brasil",h1:"Obrigado por me receber.",
+  lead:"Este cartão leva um pedaço do Brasil: um país em que os produtores produzem alimentos mantendo a vegetação nativa em pé dentro das próprias terras.",
+  fact:"Cerca de 29% do Brasil é vegetação nativa mantida dentro de fazendas e imóveis rurais.",src:"Embrapa Territorial, 2025",
+  card:"Salvar meu contato",jour:"Acompanhar minha jornada Nuffield",j:"../",alt:"Pedro a cavalo no Pantanal",lang:"pt-BR"}};
+function media(l){const m=document.getElementById("media"),c=document.getElementById("credit");
+ if(VIDEO.youtube){m.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(VIDEO.youtube)+'?rel=0&playsinline=1" title="Video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';c.textContent=VIDEO.credit[l]||"";}
+ else{m.innerHTML='<img src="pantanal.jpg" alt="'+T[l].alt+'">';c.textContent="";}}
+function set(l){const t=T[l];document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ document.getElementById("bjour").href=t.j;document.documentElement.lang=t.lang;media(l);
+ document.getElementById("b-en").setAttribute("aria-pressed",l==="en");document.getElementById("b-pt").setAttribute("aria-pressed",l==="pt");
+ try{localStorage.setItem("lang",l)}catch(e){}}
+let l="en";try{l=localStorage.getItem("lang")||l}catch(e){}
+if(location.hash==="#pt")l="pt";if(location.hash==="#en")l="en";
+set(l==="pt"?"pt":"en");
+document.getElementById("b-en").onclick=()=>set("en");document.getElementById("b-pt").onclick=()=>set("pt");
+</script>
+</body>
+</html>
