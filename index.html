@@ -58,6 +58,8 @@ header{padding-block:28px 8px}
 .status{font-size:13px;color:var(--muted)}
 section{padding-block:34px}
 .src{font-size:12px;color:var(--muted);margin-top:10px;max-width:90ch}
+.fund{margin-top:18px;padding:14px 16px;border:1px solid var(--rule);border-radius:10px;font-size:13px}
+.fund b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:600}
 /* who */
 .who{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:16px}
 .card{background:var(--surface);padding:22px;border-radius:6px;min-width:0}
@@ -403,6 +405,7 @@ footer p+p{margin-top:6px}
     <div class="grid3 chains" id="chains"></div>
   </details>
   <p class="src" data-t="outNote"></p>
+  <div class="fund" id="fund"><b data-t="fundLabel"></b><span data-t="fundCredit"></span></div>
 </section>
 
 
@@ -442,6 +445,7 @@ footer p+p{margin-top:6px}
 <footer>
   <p data-t="foot1"></p>
   <p data-t="foot2"></p>
+  <p data-t="fundCredit"></p>
 </footer>
 <dialog id="lb" aria-label="Foto"><img alt=""><p></p><button type="button" id="lbx" aria-label="Fechar">×</button></dialog>
 </div>
@@ -727,6 +731,7 @@ for(const k of ["pt","en","it"]) Object.assign(T[k],STO[k]);
 Object.entries({"pt": "Aquidauanense e tomador de tereré, sou marido da Paula e pai do Carlos Henrique, minhas maiores motivações. Agradeço a Deus por eles me tornarem uma pessoa melhor todos os dias. Fora do trabalho, sou entusiasta de esportes aquáticos, especialmente natação, stand up paddle e mergulho.", "en": "Born and raised in Aquidauana and a tereré drinker (the cold yerba mate infusion that is part of our local culture), I am Paula's husband and Carlos Henrique's father, my greatest motivations. I thank God for them making me a better person every day. Outside work, I am a water sports enthusiast, especially swimming, stand up paddle and diving.", "it": "Nato e cresciuto ad Aquidauana e bevitore di tereré (l'infuso freddo di erva-mate che fa parte della nostra cultura locale), sono il marito di Paula e il padre di Carlos Henrique, le mie più grandi motivazioni. Ringrazio Dio perché ogni giorno mi rendono una persona migliore. Fuori dal lavoro sono un appassionato di sport acquatici, in particolare nuoto, stand up paddle e immersioni."}).forEach(([k,v])=>T[k].storyFam=v);
 Object.entries({pt:["Redes sociais","(pessoal)","(escritório)"],en:["Social media","(personal)","(law firm)"],it:["Social media","(personale)","(studio legale)"]}).forEach(([k,v])=>{T[k].socBtn=v[0];T[k].socMe=v[1];T[k].socFirm=v[2]});
 Object.entries({pt:"Para quem apoia: um parceiro técnico e estratégico na agenda de produção, conservação e mercados. Veja o que a pesquisa entrega ↓",en:"For supporters: a technical and strategic partner on production, conservation and markets. See what the research delivers ↓",it:"Per chi sostiene: un partner tecnico e strategico su produzione, conservazione e mercati. Scopri cosa offre la ricerca ↓"}).forEach(([k,v])=>T[k].whyBack=v);
+Object.entries({pt:["Apoio","Este trabalho recebeu apoio da FUNDECT (Termo 004/2027)."],en:["Support","Este trabalho recebeu apoio da FUNDECT (Termo 004/2027). (This work was supported by FUNDECT, Term 004/2027.)"],it:["Sostegno","Este trabalho recebeu apoio da FUNDECT (Termo 004/2027). (Questo lavoro ha ricevuto il sostegno della FUNDECT, Termo 004/2027.)"]}).forEach(([k,v])=>{T[k].fundLabel=v[0];T[k].fundCredit=v[1]});
 const STG={br:["ind"],intl:["ind"],gfp:["gfp"],csc:["csc"]};
 P.push({id:"pt",k:"intl",iso:"PRT",lon:-7.9,lat:38.57,f:"PT",L:["uso"],
  pt:{n:"Portugal",c:"Alentejo · montado",s:"O montado de sobreiro e azinheira: árvores protegidas por lei, com uso econômico regulado (cortiça, pecuária, mel) em clima mediterrâneo seco.",q:"Como diversificar a renda sem abrir novas áreas, a partir de uma vegetação protegida por lei?",b:"Lições de uso múltiplo e regulado da vegetação nativa, aplicáveis à Reserva Legal."},
